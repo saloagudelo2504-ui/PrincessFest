@@ -1,0 +1,981 @@
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Gill Sans', 'Trebuchet MS', sans-serif;
+
+    color: #4b315f;
+
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 10% 20%,
+            rgba(255,255,255,0.9),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(218,190,235,0.5),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #fce7f0,
+            #eadcf5
+        );
+}
+
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    width: 100%;
+
+    padding: 15px 5%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    background: rgba(255,255,255,0.78);
+
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgba(75,49,95,0.1);
+
+    box-shadow:
+        0 5px 25px rgba(75,49,95,0.08);
+}
+
+
+/* LOGO */
+
+.navbar-brand a {
+    text-decoration: none;
+
+    color: #4b315f;
+
+    font-size: 1.7rem;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    transition: 0.3s;
+}
+
+.navbar-brand a:hover {
+    color: #c477a0;
+}
+
+.navbar-brand span {
+    color: #c477a0;
+}
+
+
+/* =========================================
+   MENÚ
+========================================= */
+
+.nav-links {
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    list-style: none;
+}
+
+.nav-links > li {
+    position: relative;
+}
+
+.nav-links li a {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 12px 16px;
+
+    color: #4b315f;
+
+    text-decoration: none;
+
+    border-radius: 30px;
+
+    transition: all 0.3s ease;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+    background: #f4a6c1;
+
+    color: white;
+
+    transform: translateY(-2px);
+}
+
+.arrow {
+    font-size: 10px;
+}
+
+
+/* =========================================
+   DROPDOWN
+========================================= */
+
+.dropdown-menu {
+    position: absolute;
+
+    top: calc(100% + 10px);
+
+    left: 0;
+
+    min-width: 220px;
+
+    padding: 8px;
+
+    list-style: none;
+
+    background: rgba(255,255,255,0.96);
+
+    backdrop-filter: blur(15px);
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 15px 35px rgba(75,49,95,0.15);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(10px);
+
+    transition: 0.3s;
+}
+
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+.dropdown-menu li a {
+    width: 100%;
+
+    border-radius: 10px;
+}
+
+.dropdown-menu li a:hover {
+    background: #f4a6c1;
+}
+
+
+/* =========================================
+   HAMBURGUESA
+========================================= */
+
+#nav-toggle {
+    display: none;
+}
+
+.menu-toggle {
+    display: none;
+
+    font-size: 1.8rem;
+
+    cursor: pointer;
+
+    color: #4b315f;
+}
+
+
+/* =========================================
+   HERO HISTORIA
+========================================= */
+
+.history-hero {
+    min-height: 650px;
+
+    padding: 80px 8%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 80px;
+}
+
+
+/* TEXTO */
+
+.history-intro {
+    max-width: 580px;
+
+    animation: aparecer 1s ease;
+}
+
+.crown {
+    font-size: 45px;
+
+    display: block;
+
+    margin-bottom: 15px;
+
+    animation: flotar 3s ease-in-out infinite;
+}
+
+.small-title {
+    color: #b56b91;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 15px;
+}
+
+.history-intro h1 {
+    font-family: Georgia, serif;
+
+    font-size: clamp(
+        3rem,
+        6vw,
+        5rem
+    );
+
+    line-height: 1.1;
+
+    color: #4b315f;
+}
+
+.history-intro h1 span {
+    display: block;
+
+    color: #c477a0;
+}
+
+.intro-text {
+    font-family: Georgia, serif;
+
+    font-style: italic;
+
+    font-size: 1.3rem;
+
+    color: #806080;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   LÍNEA DECORATIVA
+========================================= */
+
+.decorative-line {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin: 25px 0;
+}
+
+.decorative-line::before,
+.decorative-line::after {
+    content: "";
+
+    width: 70px;
+
+    height: 2px;
+
+    background: #c477a0;
+}
+
+.decorative-line span {
+    color: #c477a0;
+
+    font-size: 20px;
+}
+
+
+/* =========================================
+   GIF
+========================================= */
+
+.history-gif {
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+.gif-frame {
+    width: 440px;
+
+    height: 440px;
+
+    padding: 10px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #e7b4d1,
+            #bfa2db
+        );
+
+    box-shadow:
+        0 25px 60px rgba(75,49,95,0.2);
+
+    animation: flotar 4s ease-in-out infinite;
+}
+
+.gif-frame img {
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 5px solid white;
+}
+
+
+/* =========================================
+   ESTRELLAS
+========================================= */
+
+.sparkle {
+    position: absolute;
+
+    color: #b477c5;
+
+    font-size: 35px;
+
+    animation: brillo 2s infinite alternate;
+}
+
+.sparkle-one {
+    top: 5%;
+
+    right: 0;
+}
+
+.sparkle-two {
+    bottom: 5%;
+
+    left: 0;
+
+    font-size: 25px;
+
+    animation-delay: .5s;
+}
+
+.sparkle-three {
+    top: 40%;
+
+    left: -8%;
+
+    font-size: 20px;
+
+    animation-delay: 1s;
+}
+
+
+/* =========================================
+   SECCIÓN HISTORIA
+========================================= */
+
+.history-section {
+    padding: 100px 20px;
+
+    background:
+        rgba(255,255,255,0.35);
+}
+
+.history-card {
+    max-width: 850px;
+
+    margin: auto;
+
+    padding: 60px;
+
+    text-align: center;
+
+    background:
+        rgba(255,255,255,0.85);
+
+    border-radius: 35px;
+
+    box-shadow:
+        0 20px 60px rgba(75,49,95,0.12);
+
+    border: 1px solid white;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* DECORACIÓN SUPERIOR */
+
+.history-card::before {
+    content: "✦";
+
+    position: absolute;
+
+    top: 20px;
+
+    left: 30px;
+
+    color: #d08ab0;
+
+    font-size: 25px;
+}
+
+.history-card::after {
+    content: "✦";
+
+    position: absolute;
+
+    bottom: 20px;
+
+    right: 30px;
+
+    color: #bfa2db;
+
+    font-size: 25px;
+}
+
+
+.card-icon {
+    font-size: 50px;
+
+    margin-bottom: 10px;
+}
+
+.card-subtitle {
+    color: #b56b91;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+}
+
+.history-card h2 {
+    font-family: Georgia, serif;
+
+    font-size: 2.5rem;
+
+    color: #4b315f;
+
+    margin: 10px 0 20px;
+}
+
+.line {
+    width: 70px;
+
+    height: 3px;
+
+    background: #c477a0;
+
+    margin: 0 auto 30px;
+
+    border-radius: 10px;
+}
+
+.history-card > p {
+    color: #65536c;
+
+    font-size: 17px;
+
+    line-height: 1.8;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================================
+   FRASE
+========================================= */
+
+.quote {
+    margin: 35px 0;
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fce4ee,
+            #eee2f7
+        );
+
+    color: #8a587d;
+
+    font-family: Georgia, serif;
+
+    font-style: italic;
+
+    font-size: 1.3rem;
+
+    line-height: 1.6;
+}
+
+.quote span {
+    color: #c477a0;
+
+    font-size: 2rem;
+}
+
+
+/* =========================================
+   BOTÓN VOLVER
+========================================= */
+
+.back-button {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 10px;
+
+    padding: 14px 25px;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #c477a0,
+            #9d70b8
+        );
+
+    box-shadow:
+        0 10px 25px rgba(157,112,184,0.3);
+
+    transition: .3s;
+}
+
+.back-button:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 15px 30px rgba(157,112,184,0.4);
+}
+
+
+/* =========================================
+   VALORES
+========================================= */
+
+.values-section {
+    padding: 100px 8%;
+
+    text-align: center;
+}
+
+.values-section > h2 {
+    font-family: Georgia, serif;
+
+    font-size: 2.7rem;
+
+    color: #4b315f;
+
+    margin: 10px 0 45px;
+}
+
+.values {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+
+    max-width: 1000px;
+
+    margin: auto;
+}
+
+.value-card {
+    padding: 35px 25px;
+
+    background:
+        rgba(255,255,255,0.8);
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 10px 30px rgba(75,49,95,0.08);
+
+    transition: .3s;
+}
+
+.value-card:hover {
+    transform: translateY(-10px);
+
+    box-shadow:
+        0 20px 40px rgba(75,49,95,0.15);
+}
+
+.value-card div {
+    font-size: 45px;
+
+    margin-bottom: 15px;
+}
+
+.value-card h3 {
+    color: #9d6594;
+
+    font-size: 1.4rem;
+
+    margin-bottom: 10px;
+}
+
+.value-card p {
+    color: #76617b;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background: #4b315f;
+
+    color: white;
+}
+
+.footer-logo {
+    font-size: 22px;
+
+    font-weight: bold;
+
+    margin-bottom: 8px;
+}
+
+footer p {
+    color: #e7b4d1;
+
+    margin-bottom: 15px;
+}
+
+.footer-line {
+    width: 80px;
+
+    height: 2px;
+
+    margin: 15px auto;
+
+    background: #c477a0;
+}
+
+footer small {
+    color: #d7c8dd;
+}
+
+
+/* =========================================
+   ANIMACIONES
+========================================= */
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+
+        transform: translateX(-40px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateX(0);
+    }
+
+}
+
+@keyframes flotar {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+}
+
+@keyframes brillo {
+
+    from {
+        opacity: .4;
+
+        transform:
+            scale(.8)
+            rotate(0deg);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            scale(1.2)
+            rotate(20deg);
+    }
+
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media screen and (max-width: 1000px) {
+
+    .history-hero {
+        gap: 40px;
+
+        padding: 70px 5%;
+    }
+
+    .gif-frame {
+        width: 350px;
+
+        height: 350px;
+    }
+
+    .values {
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+}
+
+
+/* =========================================
+   CELULAR
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        position: absolute;
+
+        top: 100%;
+
+        left: 0;
+
+        width: 100%;
+    }
+
+    .nav-links {
+        display: none;
+
+        flex-direction: column;
+
+        width: 100%;
+
+        padding: 15px;
+
+        background:
+            rgba(255,255,255,.97);
+
+        box-shadow:
+            0 15px 30px rgba(75,49,95,.1);
+    }
+
+    #nav-toggle:checked ~ nav .nav-links {
+        display: flex;
+    }
+
+    .nav-links > li {
+        width: 100%;
+    }
+
+    .nav-links li a {
+        width: 100%;
+
+        justify-content: center;
+
+        padding: 15px;
+    }
+
+
+    /* DROPDOWN */
+
+    .dropdown-menu {
+        position: static;
+
+        width: 100%;
+
+        box-shadow: none;
+
+        background: #fce4ee;
+
+        opacity: 1;
+
+        visibility: visible;
+
+        transform: none;
+
+        display: none;
+    }
+
+    .dropdown:hover .dropdown-menu {
+        display: block;
+    }
+
+
+    /* HERO */
+
+    .history-hero {
+        flex-direction: column;
+
+        text-align: center;
+
+        padding: 70px 20px;
+
+        gap: 50px;
+    }
+
+    .history-intro {
+        max-width: 100%;
+    }
+
+    .history-intro h1 {
+        font-size: 3.2rem;
+    }
+
+    .decorative-line {
+        justify-content: center;
+    }
+
+    .gif-frame {
+        width: 290px;
+
+        height: 290px;
+    }
+
+
+    /* HISTORIA */
+
+    .history-card {
+        padding: 40px 25px;
+
+        border-radius: 25px;
+    }
+
+    .history-card h2 {
+        font-size: 2rem;
+    }
+
+
+    /* VALORES */
+
+    .values {
+        grid-template-columns: 1fr;
+
+        max-width: 400px;
+    }
+
+    .values-section {
+        padding: 70px 20px;
+    }
+
+}
+
+
+/* =========================================
+   CELULARES PEQUEÑOS
+========================================= */
+
+@media screen and (max-width: 400px) {
+
+    .navbar-brand a {
+        font-size: 1.3rem;
+    }
+
+    .history-intro h1 {
+        font-size: 2.7rem;
+    }
+
+    .gif-frame {
+        width: 240px;
+
+        height: 240px;
+    }
+
+}
